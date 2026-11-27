@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes">
+  <title>Link Blast</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #231F20; }
+    /* Fills the window: the game has an upright layout for phones and a wide one for desktops. */
+    #unity-canvas { width: 100%; height: 100%; display: block; background: #231F20; touch-action: none; }
+    #loading { position: absolute; left: 50%; top: 50%; width: 40%; max-width: 320px; height: 10px; transform: translate(-50%, -50%);
+               background: rgba(255,255,255,0.2); border-radius: 5px; overflow: hidden; }
+    #loading-fill { width: 0; height: 100%; background: #fff; }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <div id="loading"><div id="loading-fill"></div></div>
+  <script>
+    // Full-window canvas for game portals that embed the game in an iframe; a plain bar shows the download.
+    var canvas = document.getElementById("unity-canvas");
+    var config = {
+      dataUrl: "Build/LinkBlast_web_v1.0.0_27-11-2026.data.unityweb",
+      frameworkUrl: "Build/LinkBlast_web_v1.0.0_27-11-2026.framework.js.unityweb",
+      codeUrl: "Build/LinkBlast_web_v1.0.0_27-11-2026.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "GradientCat",
+      productName: "Link Blast",
+      productVersion: "1.0.0",
+      matchWebGLToCanvasSize: true,
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+    };
+    var script = document.createElement("script");
+    script.src = "Build/LinkBlast_web_v1.0.0_27-11-2026.loader.js";
+    script.onload = function () {
+      createUnityInstance(canvas, config, function (progress) {
+        document.getElementById("loading-fill").style.width = (100 * progress) + "%";
+      }).then(function () {
+        document.getElementById("loading").remove();
+      }).catch(function (message) { alert(message); });
+    };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
