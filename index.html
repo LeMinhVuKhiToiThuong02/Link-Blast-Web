@@ -20,9 +20,9 @@
     // Full-window canvas for game portals that embed the game in an iframe; a plain bar shows the download.
     var canvas = document.getElementById("unity-canvas");
     var config = {
-      dataUrl: "Build/LinkBlast_web_v1.0.0_27-11-2026.data.unityweb",
-      frameworkUrl: "Build/LinkBlast_web_v1.0.0_27-11-2026.framework.js.unityweb",
-      codeUrl: "Build/LinkBlast_web_v1.0.0_27-11-2026.wasm.unityweb",
+      dataUrl: "Build/LinkBlast_web_v1.0.0_28-11-2026.data.unityweb",
+      frameworkUrl: "Build/LinkBlast_web_v1.0.0_28-11-2026.framework.js.unityweb",
+      codeUrl: "Build/LinkBlast_web_v1.0.0_28-11-2026.wasm.unityweb",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "GradientCat",
       productName: "Link Blast",
@@ -31,7 +31,7 @@
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
     };
     var script = document.createElement("script");
-    script.src = "Build/LinkBlast_web_v1.0.0_27-11-2026.loader.js";
+    script.src = "Build/LinkBlast_web_v1.0.0_28-11-2026.loader.js";
     script.onload = function () {
       createUnityInstance(canvas, config, function (progress) {
         document.getElementById("loading-fill").style.width = (100 * progress) + "%";
